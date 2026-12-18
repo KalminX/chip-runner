@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CHIP RUNNER // CRT Platformer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="cabinet">
+        <header class="hud">
+            <div id="chips-display">CHIPS: 0/7</div>
+            <div id="timer-display">TIME: 0.00</div>
+            <div class="hud-actions">
+                <button id="settings-btn" class="hud-btn" type="button">SETTINGS</button>
+                <button id="reset-btn" class="hud-btn" type="button">R: RESET</button>
+            </div>
+        </header>
+
+        <div class="screen-wrap">
+            <canvas id="game" width="800" height="450"></canvas>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div id="overlay" class="overlay hidden">
+                <h1 id="overlay-title"></h1>
+                <p id="overlay-sub"></p>
+            </div>
+        </div>
+
+        <footer class="controls">
+            <span>MOVE: A / D or &larr; / &rarr;</span>
+            <span>JUMP: W / &uarr; / SPACE</span>
+            <span>MUTE: M</span>
+            <span>RESTART: R</span>
+        </footer>
+
+        <div class="touch-controls" aria-label="Touch controls">
+            <div class="touch-dpad">
+                <button id="btn-left" class="touch-btn" type="button" aria-label="Move Left">&larr;</button>
+                <button id="btn-right" class="touch-btn" type="button" aria-label="Move Right">&rarr;</button>
+            </div>
+            <button id="btn-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">JUMP</button>
+        </div>
+    </main>
+
+    <!-- Settings HUD Modal -->
+    <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 id="settings-heading">// SYSTEM SETTINGS</h2>
+                <button id="settings-close-btn" class="hud-btn" type="button">CLOSE</button>
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-volume">VOLUME (<span id="setting-volume-val">70%</span>)</label>
+                <input id="setting-volume" type="range" min="0" max="1" step="0.05" value="0.7" />
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-sfx">SOUND EFFECTS</label>
+                <input id="setting-sfx" type="checkbox" checked />
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-particles">PARTICLE EFFECTS</label>
+                <input id="setting-particles" type="checkbox" checked />
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-player-color">PLAYER COLOR</label>
+                <input id="setting-player-color" type="color" value="#39ff14" />
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-coin-color">COIN COLOR</label>
+                <input id="setting-coin-color" type="color" value="#39ff14" />
+            </div>
+
+            <div class="setting-row">
+                <label for="setting-bg">BACKGROUND</label>
+                <select id="setting-bg">
+                    <option value="grid">CLASSIC GRID</option>
+                    <option value="particles">PARTICLE FIELD</option>
+                    <option value="perlin">PERLIN NOISE</option>
+                    <option value="voronoi">VORONOI CELLS</option>
+                </select>
+            </div>
+
+            <div class="settings-footer">
+                <button id="settings-reset-btn" class="hud-btn" type="button">RESET DEFAULTS</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

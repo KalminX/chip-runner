@@ -1,0 +1,9 @@
+export const NEON = "#39ff14";
+export const GRAVITY = 1400;
+export const MOVE_SPEED = 240;
+export const JUMP_FORCE = -520;
+export const SPIKE_HEIGHT = 18;
+export const SPIKE_WIDTH = 16;
+export const COYOTE_TIME = 0.08;
+export const ENEMY_SPEED = 85;
+export const FLYER_SPEED = 110;
